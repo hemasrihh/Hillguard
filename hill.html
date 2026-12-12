@@ -1,0 +1,661 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HillGuard | Environmental Monitoring System</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="#home">
+            HILLGUARD
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#dashboard">Dashboard</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#weather">Weather</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#map">Live Map</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#soil">Soil Monitoring</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#risk">Risk Outlook</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#alerts">Alerts</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#safety">Safety Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About</a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+
+</nav>
+
+
+<!-- ================= HOME ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <p class="text-electric fw-bold">
+            SMART ENVIRONMENTAL MONITORING
+        </p>
+
+        <h1>Today's Risk Outlook</h1>
+
+        <p>
+            Monitoring nature. Understanding risks.
+            Protecting communities through real-time
+            environmental data and smart technology.
+        </p>
+
+        <a href="#dashboard" class="main-button">
+            Explore Dashboard
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section class="section" id="dashboard">
+
+    <div class="container-fluid">
+
+        <h2>Environmental Dashboard</h2>
+
+        <p class="subtitle">
+            A quick overview of current environmental conditions
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+
+                    <h3>Temperature</h3>
+
+                    <p id="temperature">-- °C</p>
+
+                    <small>Current weather data</small>
+
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+
+                    <h3>Rainfall</h3>
+
+                    <p id="rainfall">-- mm</p>
+
+                    <small>Current precipitation</small>
+
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+
+                    <h3>Humidity</h3>
+
+                    <p id="humidity">-- %</p>
+
+                    <small>Relative humidity</small>
+
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+
+                    <h3>Wind Speed</h3>
+
+                    <p id="wind">-- km/h</p>
+
+                    <small>Current wind speed</small>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WEATHER ================= -->
+
+<section class="section" id="weather">
+
+    <div class="container-fluid">
+
+        <h2>Live Weather Information</h2>
+
+        <p class="subtitle">
+            Weather information for your selected map location
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="weather-card">
+
+                    <h3>Temperature</h3>
+
+                    <p id="weather-temp">-- °C</p>
+
+                    <p>Current atmospheric temperature</p>
+
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="weather-card">
+
+                    <h3>Humidity</h3>
+
+                    <p id="weather-humidity">-- %</p>
+
+                    <p>Atmospheric moisture level</p>
+
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="weather-card">
+
+                    <h3>Rainfall</h3>
+
+                    <p id="weather-rain">-- mm</p>
+
+                    <p>Current precipitation</p>
+
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="weather-card">
+
+                    <h3>Wind Speed</h3>
+
+                    <p id="weather-wind">-- km/h</p>
+
+                    <p>Current wind conditions</p>
+
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="weather-card">
+
+                    <h3>Weather Condition</h3>
+
+                    <p id="weather-condition">Select a map location</p>
+
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="weather-card">
+
+                    <h3>Selected Location</h3>
+
+                    <p id="weather-location">Not selected</p>
+
+                    <p id="weather-updated">No weather data yet</p>
+
+                </div>
+            </div>
+
+        </div>
+
+        <p class="note">
+            Weather information is retrieved from the Open-Meteo API.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WORLD MAP ================= -->
+
+<section class="section" id="map">
+
+    <div class="container-fluid">
+
+        <h2>Interactive World Monitoring Map</h2>
+
+        <p class="subtitle">
+            Select any location to view its current weather information
+        </p>
+
+        <div class="map-information">
+
+            <h5 class="text-emerald">
+                Selected Monitoring Location
+            </h5>
+
+            <p id="selected-location">
+                Click anywhere on the map to select a location.
+            </p>
+
+        </div>
+
+        <div id="worldMap"></div>
+
+        <div class="map-legend">
+
+            <span>🌍 World Map</span>
+
+            <span>📍 Selected Location</span>
+
+            <span>🌧 Weather Data</span>
+
+        </div>
+
+        <p class="note">
+            Map powered by Leaflet and OpenStreetMap.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SOIL MONITORING ================= -->
+
+<section class="section" id="soil">
+
+    <div class="container-fluid">
+
+        <h2>Soil Moisture Monitoring</h2>
+
+        <p class="subtitle">
+            Monitoring soil moisture using the FC-28 sensor
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <div class="soil-card">
+
+                    <h3>Soil Moisture Level</h3>
+
+                    <div class="soil-reading" id="soil-value">
+                        --
+                    </div>
+
+                    <div class="progress-container">
+
+                        <div id="soil-progress"></div>
+
+                    </div>
+
+                    <p>
+                        Sensor Status:
+                        <span id="soil-status">No sensor data yet</span>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="soil-card">
+
+                    <h3>Sensor Information</h3>
+
+                    <p>
+                        Sensor: FC-28 Soil Moisture Sensor
+                    </p>
+
+                    <p>
+                        Controller: ESP32
+                    </p>
+
+                    <p>
+                        Connection:
+                        <span id="sensor-connection">
+                            Waiting for ESP32
+                        </span>
+                    </p>
+
+                    <p>
+                        Raw Sensor Value:
+                        <span id="soil-raw">--</span>
+                    </p>
+
+                    <p>
+                        Last Updated:
+                        <span id="sensor-time">--</span>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="note">
+            Soil readings will appear after the ESP32 is connected
+            and sends actual FC-28 sensor data.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= RISK OUTLOOK ================= -->
+
+<section class="section" id="risk">
+
+    <div class="container-fluid">
+
+        <h2>Risk Outlook</h2>
+
+        <p class="subtitle">
+            Environmental indicators for monitoring potential hazards
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <div class="risk-card">
+
+                    <h3>Flood Risk Indicator</h3>
+
+                    <p id="flood-risk">
+                        Waiting for weather data
+                    </p>
+
+                    <small>
+                        Based on available rainfall information
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="risk-card">
+
+                    <h3>Landslide Risk Indicator</h3>
+
+                    <p id="landslide-risk">
+                        Waiting for sensor data
+                    </p>
+
+                    <small>
+                        Requires rainfall and soil information
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="note">
+            These indicators are experimental and are not official
+            disaster warnings or validated prediction models.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ALERTS ================= -->
+
+<section class="section" id="alerts">
+
+    <div class="container-fluid">
+
+        <h2>Environmental Alerts</h2>
+
+        <p class="subtitle">
+            Updates based on available weather and sensor information
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <div class="alert-card">
+
+                    <h3>Weather Alert</h3>
+
+                    <p id="weather-alert">
+                        Waiting for weather information.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="alert-card">
+
+                    <h3>Soil Sensor Alert</h3>
+
+                    <p id="sensor-alert">
+                        Waiting for FC-28 sensor information.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SAFETY GUIDE ================= -->
+
+<section class="section" id="safety">
+
+    <div class="container-fluid">
+
+        <h2>Safety Guide</h2>
+
+        <p class="subtitle">
+            Basic precautions during heavy rainfall and landslide warnings
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="safety-card">
+
+                    <h3>During Heavy Rainfall</h3>
+
+                    <p>
+                        Stay updated with official weather information.
+                        Avoid crossing flooded roads and streams.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="safety-card">
+
+                    <h3>During Landslide Warnings</h3>
+
+                    <p>
+                        Follow evacuation instructions from authorities.
+                        Stay away from unstable slopes and restricted areas.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="safety-card">
+
+                    <h3>Emergency Preparedness</h3>
+
+                    <p>
+                        Keep emergency contacts ready.
+                        Follow official safety instructions and evacuation plans.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="section" id="about">
+
+    <div class="container">
+
+        <h2>About HillGuard</h2>
+
+        <p class="subtitle">
+            A smart environmental monitoring and early-warning project
+        </p>
+
+        <div class="dashboard-card text-center">
+
+            <h3 class="text-emerald">
+                Understanding Nature Through Technology
+            </h3>
+
+            <p class="mt-3">
+                HillGuard aims to monitor environmental conditions
+                using weather information, soil moisture sensing
+                and interactive geographical mapping.
+            </p>
+
+            <p>
+                By combining live weather data with actual sensor
+                readings, the system demonstrates how technology
+                can support environmental awareness and preparedness.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <h5 class="text-emerald">HILLGUARD</h5>
+
+    <p>
+        Smart Environmental Monitoring System
+    </p>
+
+    <p>
+        Monitor Nature | Understand Risks | Protect Communities
+    </p>
+
+    <small>
+        © 2026 HillGuard. Academic Project.
+    </small>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Leaflet Map JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- HillGuard JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>

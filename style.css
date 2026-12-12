@@ -1,0 +1,347 @@
+
+
+/* =================================
+   HILLGUARD - MAIN THEME
+   Emerald Green + Electric Blue
+================================= */
+
+:root {
+    --bg: #061b19;
+    --card: #10352f;
+    --card-light: #16463e;
+    --emerald: #20e3b2;
+    --blue: #55cfff;
+    --text: #ffffff;
+    --muted: #a9c9c2;
+    --border: #087f70;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: #092724 !important;
+    border-bottom: 1px solid var(--border);
+    padding: 15px 5%;
+}
+
+.navbar-brand {
+    color: var(--emerald) !important;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.nav-link {
+    color: white !important;
+    margin-left: 12px;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--emerald) !important;
+}
+
+.navbar-toggler {
+    border-color: var(--emerald);
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 80px 8%;
+    background:
+        linear-gradient(90deg,
+        rgba(3, 25, 22, 0.96),
+        rgba(3, 25, 22, 0.55)),
+        url("mountain-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    color: var(--emerald);
+    font-size: clamp(35px, 5vw, 58px);
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #d1e8e3;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.main-button,
+.btn-hillguard {
+    background: var(--emerald);
+    color: #06231e;
+    border: none;
+    padding: 13px 26px;
+    border-radius: 7px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.main-button:hover,
+.btn-hillguard:hover {
+    background: var(--blue);
+    color: #06231e;
+    transform: translateY(-3px);
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 65px 7%;
+}
+
+.section h2 {
+    text-align: center;
+    color: var(--emerald);
+    font-size: 34px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* DASHBOARD CARDS */
+
+.dashboard-card,
+.weather-card,
+.soil-card,
+.risk-card,
+.alert-card,
+.safety-card,
+.map-information {
+    background: var(--card);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.dashboard-card:hover,
+.weather-card:hover,
+.soil-card:hover,
+.risk-card:hover,
+.alert-card:hover,
+.safety-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--emerald);
+    box-shadow: 0 8px 25px rgba(32, 227, 178, 0.10);
+}
+
+.dashboard-card h3,
+.soil-card h3,
+.risk-card h3 {
+    color: var(--emerald);
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card p {
+    color: var(--blue);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* WEATHER */
+
+.weather-card {
+    background: linear-gradient(135deg, #103b34, #103c60);
+    border-color: #087fba;
+}
+
+.weather-card h3 {
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.weather-card p {
+    color: #e0f3f8;
+    margin-bottom: 10px;
+}
+
+.weather-details {
+    line-height: 2;
+}
+
+/* MAP */
+
+#worldMap {
+    width: 100%;
+    height: 450px;
+    border-radius: 12px;
+    border: 2px solid var(--emerald);
+    z-index: 1;
+}
+
+.map-information {
+    margin-bottom: 18px;
+}
+
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: var(--muted);
+    margin-top: 18px;
+}
+
+/* SOIL SENSOR */
+
+.soil-reading {
+    color: var(--blue);
+    font-size: 35px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.progress-container {
+    width: 100%;
+    height: 14px;
+    background: #244640;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#soil-progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--emerald), var(--blue));
+    transition: width 0.5s;
+}
+
+/* RISK */
+
+.risk-card {
+    border-left: 5px solid var(--emerald);
+}
+
+.risk-card p {
+    font-size: 20px;
+    color: var(--blue);
+}
+
+/* ALERTS */
+
+.alert-card {
+    border-left: 5px solid var(--blue);
+}
+
+.alert-card h3 {
+    color: var(--blue);
+}
+
+/* SAFETY GUIDE */
+
+.safety-card h3 {
+    color: var(--emerald);
+    margin-bottom: 12px;
+}
+
+.safety-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* TEXT */
+
+.note {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+.text-emerald {
+    color: var(--emerald) !important;
+}
+
+.text-electric {
+    color: var(--blue) !important;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #031411;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+}
+
+/* INPUTS */
+
+.form-control,
+.form-select {
+    background: #10352f;
+    color: white;
+    border: 1px solid var(--border);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: #10352f;
+    color: white;
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 0.2rem rgba(32, 227, 178, 0.15);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 420px;
+        padding: 55px 7%;
+    }
+
+    .section {
+        padding: 45px 5%;
+    }
+
+    .section h2 {
+        font-size: 28px;
+    }
+
+    #worldMap {
+        height: 350px;
+    }
+
+    .navbar-brand {
+        font-size: 22px;
+    }
+}
